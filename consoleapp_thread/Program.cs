@@ -1,4 +1,6 @@
-﻿namespace consoleapp_thread
+﻿using static consoleapp_thread.DelegateClass;
+
+namespace consoleapp_thread
 {
     internal class Program
     {
@@ -8,6 +10,16 @@
             emp1.DisplayEmpDetails();
             bool isHigherEarner = emp1.IsHigherEarner(45000);
             Console.WriteLine($"Is {emp1.name} a higher earner? {isHigherEarner}");
+
+
+            DelegateClass delegateClass = new DelegateClass();
+            //  MyDelegate del = new MyDelegate(delegateClass.SingleMethod);
+            MulticastDel del = new MulticastDel(delegateClass.SingleMethod);
+
+            del += delegateClass.SecondMethod;
+            del += delegateClass.ThirdMethod;
+            del(30,40);
+           
             // ThreadExample th = new ThreadExample();
             // Thread t1 = new Thread(ThreadExample.ThreadM1);
             // t1.Name = "thread1";
