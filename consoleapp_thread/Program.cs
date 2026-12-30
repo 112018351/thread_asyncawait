@@ -1,25 +1,70 @@
 ﻿using static consoleapp_thread.DelegateClass;
-
+using System.IO;
 namespace consoleapp_thread
 {
     internal class Program
     {
         static void Main(string[] args)
         {
-            Employee emp1 = new Employee { name = "John", salary = 50000 };
-            emp1.DisplayEmpDetails();
-            bool isHigherEarner = emp1.IsHigherEarner(45000);
-            Console.WriteLine($"Is {emp1.name} a higher earner? {isHigherEarner}");
+
+            string path = "D:\\Example.txt";
+
+            //if (File.Exists(path))
+            //{
+            //    File.Delete(path);
+            //}
+
+            //using (FileStream fs = File.Create(path))
+            //{
+            //    Console.WriteLine("File created successfully");
+            //}
+
+            //using(StreamWriter sw = new StreamWriter(path))
+            //{
+            //  sw.WriteLine("Hello, this is a sample text written to the file.");
+            //    Console.WriteLine("Text written to the file successfully.");
+            //}
+
+            //if (File.Exists(path))
+            //{
+            //    using (StreamReader sr = new StreamReader(path))
+            //    {
+            //        string content = sr.ReadToEnd();
+            //        Console.WriteLine("File content:");
+            //        Console.WriteLine(content);
+            //    }
+            //}
+            //else
+            //{
+            //    Console.WriteLine("File does not exist.");
+            //}
+
+            if (File.Exists(path))
+            {
+                using (StreamWriter sr = new StreamWriter(path,true))
+                {
+                    sr.WriteLine("Hello this is append in file handling");
+                    Console.WriteLine("Text appended to the file successfully.");
+                  
+                }
+            }
 
 
-            DelegateClass delegateClass = new DelegateClass();
-            //  MyDelegate del = new MyDelegate(delegateClass.SingleMethod);
-            MulticastDel del = new MulticastDel(delegateClass.SingleMethod);
 
-            del += delegateClass.SecondMethod;
-            del += delegateClass.ThirdMethod;
-            del(30,40);
-           
+            //Employee emp1 = new Employee { name = "John", salary = 50000 };
+            //emp1.DisplayEmpDetails();
+            //bool isHigherEarner = emp1.IsHigherEarner(45000);
+            //Console.WriteLine($"Is {emp1.name} a higher earner? {isHigherEarner}");
+
+
+            //DelegateClass delegateClass = new DelegateClass();
+            ////  MyDelegate del = new MyDelegate(delegateClass.SingleMethod);
+            //MulticastDel del = new MulticastDel(delegateClass.SingleMethod);
+
+            //del += delegateClass.SecondMethod;
+            //del += delegateClass.ThirdMethod;
+            //del(30,40);
+
             // ThreadExample th = new ThreadExample();
             // Thread t1 = new Thread(ThreadExample.ThreadM1);
             // t1.Name = "thread1";
